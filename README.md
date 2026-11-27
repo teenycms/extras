@@ -24,8 +24,10 @@ Every push to `main` runs the **Publish extras** workflow. It builds everything 
 
 Set `minTeeny` in `theme.json` or `plugin.json` when an item needs a newer Teeny than 1.6.0.
 
-To build locally: `TEENY_LATEST=1.6.2 php build.php _site` (needs the PHP zip extension).
+To build locally: `TEENY_LATEST=1.6.3 php build.php _site` (needs the PHP zip extension).
 
 ## Make your own
 
 See [Make your own theme](https://github.com/teenycms/teeny/blob/main/docs/THEMES.md) and [Make your own plugin](https://github.com/teenycms/teeny/blob/main/docs/PLUGINS.md).
+
+Want to improve one or suggest a new one? See [CONTRIBUTING.md](CONTRIBUTING.md).
