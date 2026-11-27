@@ -1,0 +1,86 @@
+/* Teeny CMS: Docs theme (documentation sites)
+   Wide screens: the site menu becomes a sidebar, and a "Table of contents" section moves to the right.
+   Phones and tablets: the normal top menu, so nothing is hidden. */
+body.tc.theme-docs { line-height: 1.7; --tc-prose: 100%; --tc-space: clamp(22px, 3vw, 30px); }
+.theme-docs h1, .theme-docs h2, .theme-docs h3 { font-weight: 650; letter-spacing: -.025em; }
+.theme-docs .tc-heading h1 { --tc-t: clamp(2.2em, 4.4vw, 3.1em); letter-spacing: -.035em; margin-bottom: .35em; }
+.theme-docs .tc-heading h2 { --tc-t: clamp(1.5em, 2.6vw, 1.9em); }
+.theme-docs .tc-block + .tc-heading, .theme-docs .tc-block + .tce-block .tc-heading, .theme-docs .tce-block + .tce-block > .tc-heading { padding-top: calc(var(--tc-space) * 1.2); }
+.theme-docs .tc-heading h2 { margin-bottom: 0; }
+
+/* the paragraph right after the page title reads as an introduction */
+.theme-docs .tc-heading:has(h1) + .tc-text,
+.theme-docs .tce-block:has(.tc-heading h1) + .tce-block .tc-text { font-size: 1.2em; line-height: 1.6; color: var(--tc-muted); }
+
+/* header */
+.theme-docs .tc-header { background: var(--tc-bg); }
+.theme-docs .tc-brand { font-family: var(--tc-font-heading); font-weight: 700; font-size: 1.15em; letter-spacing: -.02em; }
+.theme-docs .tc-brand__logo { height: 30px; }
+.theme-docs .tc-nav a { font-weight: 500; }
+.theme-docs .tc-nav a[aria-current="page"] { color: var(--tc-text); border-bottom-color: var(--tc-accent); }
+
+/* text */
+.theme-docs .tc-prose a, .theme-docs .tc-text a { color: var(--tc-text); font-weight: 600; text-decoration-color: color-mix(in srgb, var(--tc-accent) 70%, transparent); text-decoration-thickness: 2px; }
+.theme-docs .tc-prose a:hover, .theme-docs .tc-text a:hover { text-decoration-color: var(--tc-accent); }
+.theme-docs .tc-prose code, .theme-docs .tc-text code { background: var(--tc-surface); border: 1px solid var(--tc-border); border-radius: 6px; padding: .12em .4em; font-size: .86em; font-weight: 600; }
+
+/* code: a framed box with the language as its title bar */
+.theme-docs .tc-code { border: 1px solid var(--tc-border); border-radius: calc(var(--tc-radius) + 2px); background: var(--tc-surface); overflow: hidden; }
+.theme-docs .tc-code__lang { display: block; margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--tc-border); font-size: .82em; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tc-muted); }
+.theme-docs .tc-code pre { border: 0; border-radius: 0; background: transparent; color: var(--tc-text); padding: 18px 18px 20px; }
+.theme-docs .tc-code code { color: color-mix(in srgb, var(--tc-accent) 55%, var(--tc-text)); }
+
+/* table of contents */
+.theme-docs .tc-toc { border: 0; border-left: 1px solid var(--tc-border); border-radius: 0; background: transparent; padding: .2em 0 .2em 1.1em; font-size: .9em; }
+.theme-docs .tc-toc__title { font-size: 1em; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--tc-text); }
+.theme-docs .tc-toc a { color: var(--tc-muted); }
+.theme-docs .tc-toc a:hover { color: var(--tc-text); text-decoration: none; }
+
+/* everything else */
+.theme-docs .tc-callout { border-radius: var(--tc-radius); }
+.theme-docs .tc-btn { border-radius: 999px; font-weight: 600; }
+.theme-docs .tc-table th { background: var(--tc-surface); }
+.theme-docs .tc-faq__item { border-color: var(--tc-border); }
+.theme-docs .tc-footer { font-size: .9em; color: var(--tc-muted); }
+
+/* ---------- phones and tablets: the menu is one row that scrolls sideways ---------- */
+@media (max-width: 1023px) {
+  .theme-docs.align-normal .tc-header__inner { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 6px; padding-bottom: 0; }
+  .theme-docs.align-normal .tc-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 22px; margin-inline: calc(var(--tc-gutter) * -1); padding: 0 var(--tc-gutter); }
+  .theme-docs.align-normal .tc-nav::-webkit-scrollbar { display: none; }
+  .theme-docs.align-normal .tc-nav a { flex: none; max-width: none; padding-block: 10px 12px; border-bottom-width: 2px; }
+  .theme-docs.align-normal .tc-nav .tc-nav__search { min-width: 44px; justify-content: center; }
+}
+
+/* ---------- wide screens: sidebar menu ---------- */
+@media (min-width: 1024px) {
+  .theme-docs.align-normal:not(.tc-no-header) .tc-site { display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: 64px 1fr auto; }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-header,
+  .theme-docs.align-normal:not(.tc-no-header) .tc-header__inner { display: contents; }
+  /* the top bar */
+  .theme-docs.align-normal:not(.tc-no-header) .tc-site::before { content: ""; grid-column: 1 / -1; grid-row: 1; position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--tc-bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--tc-border); }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-brand { grid-column: 1; grid-row: 1; align-self: center; position: sticky; top: 0; z-index: 21; height: 64px; max-width: 100%; padding-inline: 24px; overflow: hidden; }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-brand__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* the menu */
+  .theme-docs.align-normal:not(.tc-no-header) .tc-nav { grid-column: 1; grid-row: 2 / span 2; align-self: start; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 24px 14px 40px; font-size: .95em; }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-nav a { display: block; max-width: none; padding: 7px 12px; border: 0; border-radius: 8px; color: var(--tc-muted); white-space: normal; overflow: visible; line-height: 1.4; }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-nav a:hover { color: var(--tc-text); background: color-mix(in srgb, var(--tc-surface) 60%, transparent); }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-nav a[aria-current="page"] { color: var(--tc-text); background: var(--tc-surface); font-weight: 600; }
+  /* search, shown as a search box at the top of the menu */
+  .theme-docs.align-normal:not(.tc-no-header) .tc-nav .tc-nav__search { order: -1; display: flex; gap: 10px; margin-bottom: 14px; padding: 8px 12px; border: 1px solid var(--tc-border); border-radius: 8px; background: var(--tc-surface); color: var(--tc-muted); }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-nav .tc-nav__search::after { content: "Search"; }
+  /* the page and footer */
+  .theme-docs.align-normal:not(.tc-no-header) .tc-main { grid-column: 2; grid-row: 2; margin-inline: 0 auto; padding-inline: clamp(24px, 4vw, 64px); max-width: calc(var(--tc-wide) + 128px); }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-footer { grid-column: 2; grid-row: 3; border-top: 1px solid var(--tc-border); }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-footer__inner { margin-inline: 0; padding-inline: clamp(24px, 4vw, 64px); }
+  /* full-width sections stay inside the page column */
+  .theme-docs.align-normal:not(.tc-no-header) .tc-block.tc-w-full { width: auto; margin-left: calc(clamp(24px, 4vw, 64px) * -1); margin-right: calc(clamp(24px, 4vw, 64px) * -1); }
+}
+
+/* ---------- very wide screens: "On this page" on the right ---------- */
+@media (min-width: 1280px) {
+  .theme-docs.align-normal:not(.tc-no-header) .tc-main:has(.tc-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: 56px; align-content: start; max-width: calc(var(--tc-wide) + 404px); }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-main:has(.tc-toc) > * { grid-column: 1; min-width: 0; }
+  .theme-docs.align-normal:not(.tc-no-header) .tc-main > .tc-toc,
+  .theme-docs.align-normal:not(.tc-no-header) .tc-main > :has(> .tc-toc) { grid-column: 2; grid-row: 1 / span 80; align-self: start; position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; margin: 0; }
+}

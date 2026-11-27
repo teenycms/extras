@@ -1,0 +1,32 @@
+{
+    "id": "docs",
+    "name": "Docs",
+    "description": "Documentation sites: menu in a sidebar, page contents on the right, dark by default",
+    "order": 12,
+    "defaults": {
+        "bg": "#0a0a0b",
+        "surface": "#151518",
+        "text": "#ededef",
+        "muted": "#a1a1aa",
+        "accent": "#4ade80",
+        "accentText": "#052e16",
+        "border": "#27272c",
+        "headingFont": "modern",
+        "bodyFont": "modern",
+        "radius": 10,
+        "width": 820,
+        "fontSize": 16
+    },
+    "dark": true,
+    "alt": {
+        "bg": "#ffffff",
+        "surface": "#f4f4f5",
+        "text": "#18181b",
+        "muted": "#52525b",
+        "accent": "#15803d",
+        "accentText": "#ffffff",
+        "border": "#e4e4e7"
+    },
+    "author": "Teeny CMS",
+    "version": "1.0"
+}
