@@ -1,0 +1,46 @@
+# Builds the zips, catalog.json and the download page, and publishes them to
+# https://teenycms.github.io/extras/ (read by "Get more themes / plugins" in Teeny Studio).
+name: Publish extras
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the latest Teeny version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$(gh api repos/webzing/teeny/releases/latest --jq .tag_name)"
+          v="${v#v}"
+          echo "Latest Teeny: $v"
+          echo "TEENY_LATEST=$v" >> "$GITHUB_ENV"
+      - name: Build
+        run: php build.php _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
