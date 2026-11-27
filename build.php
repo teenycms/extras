@@ -132,7 +132,7 @@ li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px sol
 <ul>' . "\n" . $rows($catalog['themes'], 'theme') . '</ul>
 <h2>Plugins</h2>
 <ul>' . "\n" . $rows($catalog['plugins'], 'plugin') . '</ul>
-<p style="margin-top:32px">Need Teeny itself? <a href="https://github.com/webzing/teeny/releases/latest">Download the latest version</a>. Source of these extras: <a href="https://github.com/teenycms/extras">github.com/teenycms/extras</a>.</p>
+<p style="margin-top:32px">Need Teeny itself? <a href="https://github.com/teenycms/teeny/releases/latest">Download the latest version</a>. Source of these extras: <a href="https://github.com/teenycms/extras">github.com/teenycms/extras</a>.</p>
 </main></body></html>
 ';
 file_put_contents("$out/index.html", $page);

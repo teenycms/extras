@@ -1,6 +1,6 @@
 # Teeny CMS extras
 
-Official themes and plugins for [Teeny CMS](https://github.com/webzing/teeny), kept apart from the main download so Teeny stays small.
+Official themes and plugins for [Teeny CMS](https://github.com/teenycms/teeny), kept apart from the main download so Teeny stays small.
 
 **Download page:** <https://teenycms.github.io/extras/>
 
@@ -28,4 +28,4 @@ To build locally: `TEENY_LATEST=1.6.2 php build.php _site` (needs the PHP zip ex
 
 ## Make your own
 
-See [Make your own theme](https://github.com/webzing/teeny/blob/main/docs/THEMES.md) and [Make your own plugin](https://github.com/webzing/teeny/blob/main/docs/PLUGINS.md).
+See [Make your own theme](https://github.com/teenycms/teeny/blob/main/docs/THEMES.md) and [Make your own plugin](https://github.com/teenycms/teeny/blob/main/docs/PLUGINS.md).
