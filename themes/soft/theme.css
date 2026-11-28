@@ -1,14 +1,38 @@
-/* Teeny CMS: Soft theme (cafés, shops and small businesses) */
-.theme-soft h1, .theme-soft h2 { font-weight: 700; letter-spacing: -.01em; }
-.theme-soft .tc-brand { font-weight: 700; }
-.theme-soft .tc-header { background: color-mix(in srgb, var(--tc-surface) 55%, var(--tc-bg)); }
-.theme-soft .tc-eyebrow { display: inline-block; padding: .3em .9em; border-radius: 999px; background: var(--tc-surface); color: var(--tc-accent); font-weight: 700; font-size: .78em; }
-.theme-soft .tc-btn { border-radius: 999px; font-weight: 700; padding: 1em 1.9em; }
+/* Teeny CMS: Bistro theme (cafés and restaurants, with a proper printed-menu look) */
+.theme-soft h1, .theme-soft h2, .theme-soft h3, .theme-soft .tc-brand { font-family: var(--tc-font-heading); }
+.theme-soft h1, .theme-soft h2 { font-weight: 600; letter-spacing: -.005em; }
+.theme-soft .tc-brand { font-weight: 600; font-size: 1.3em; letter-spacing: .01em; }
+.theme-soft .tc-header { background: color-mix(in srgb, var(--tc-surface) 45%, var(--tc-bg)); }
+.theme-soft .tc-eyebrow { display: inline-block; padding: .32em 1em; border-radius: 999px; background: var(--tc-surface); color: var(--tc-accent); font-weight: 700; font-size: .74em; letter-spacing: .14em; }
+.theme-soft .tc-btn { border-radius: 999px; font-weight: 600; padding: .95em 1.9em; letter-spacing: .02em; }
+
+/* warm, rounded images and cards */
 .theme-soft .tc-hero__media img, .theme-soft .tc-image img, .theme-soft .tc-gallery img, .theme-soft .tc-split__media img { border-radius: var(--tc-radius); }
-.theme-soft .tc-col, .theme-soft .tc-product, .theme-soft .tc-plan, .theme-soft .tc-post-card, .theme-soft .tc-event { background: var(--tc-surface); border: 0; border-radius: var(--tc-radius); padding: 1.3em; box-shadow: 0 10px 28px rgba(120, 70, 40, .08); }
-.theme-soft .tc-product__media img { border-radius: calc(var(--tc-radius) - 8px); }
-.theme-soft .tc-faq__item { background: var(--tc-surface); border: 0; border-radius: 16px; margin-bottom: 8px; padding-inline: 1em; }
-.theme-soft .tc-quote { background: var(--tc-surface); border-radius: var(--tc-radius); padding: 1.6em; }
-.theme-soft .tc-field input, .theme-soft .tc-field textarea, .theme-soft .tc-field select { border-radius: 14px; }
-.theme-soft .tc-divider--ornament span::before { color: var(--tc-accent); }
+.theme-soft .tc-col, .theme-soft .tc-product, .theme-soft .tc-plan, .theme-soft .tc-post-card, .theme-soft .tc-event { background: var(--tc-surface); border: 0; border-radius: var(--tc-radius); padding: 1.3em; box-shadow: 0 12px 30px rgba(120, 70, 40, .1); }
+.theme-soft .tc-product__media img { border-radius: calc(var(--tc-radius) - 6px); }
+.theme-soft .tc-quote { background: var(--tc-surface); border-radius: var(--tc-radius); padding: 1.7em; font-family: var(--tc-font-heading); font-style: italic; }
+.theme-soft .tc-faq__item { background: var(--tc-surface); border: 0; border-radius: 14px; margin-bottom: 8px; padding-inline: 1.1em; }
+.theme-soft .tc-field input, .theme-soft .tc-field textarea, .theme-soft .tc-field select { border-radius: 12px; }
 .theme-soft .tc-footer { background: var(--tc-surface); }
+
+/* section headings read like menu headers: serif, centred, with a short rule under them */
+.theme-soft .tc-heading h2 { text-align: center; }
+.theme-soft .tc-heading h2::after { content: ""; display: block; width: 46px; height: 2px; margin: .5em auto 0; background: var(--tc-accent); border-radius: 2px; opacity: .85; }
+
+/* the "Menu or price list" plugin, dressed as a real printed menu */
+.theme-soft .tc-plugin--price-list .pl { max-width: 780px; margin-inline: auto; background: var(--tc-surface); border: 1px solid color-mix(in srgb, var(--tc-accent) 18%, var(--tc-border)); border-radius: var(--tc-radius); padding: clamp(1.5em, 4vw, 2.6em); box-shadow: 0 12px 30px rgba(120, 70, 40, .1); }
+.theme-soft .tc-plugin--price-list .pl__title { font-family: var(--tc-font-heading); text-align: center; font-size: 1.55em; letter-spacing: .02em; margin-bottom: 1.1em; }
+.theme-soft .tc-plugin--price-list .pl__title::after { content: ""; display: block; width: 38px; height: 2px; margin: .5em auto 0; background: var(--tc-accent); opacity: .85; }
+.theme-soft .tc-plugin--price-list .pl__name { font-family: var(--tc-font-heading); font-weight: 600; font-size: 1.06em; }
+.theme-soft .tc-plugin--price-list .pl__price { font-family: var(--tc-font-heading); font-weight: 600; color: var(--tc-accent); }
+.theme-soft .tc-plugin--price-list .pl__dots { border-bottom-style: dotted; border-color: color-mix(in srgb, var(--tc-accent) 45%, var(--tc-border)); }
+.theme-soft .tc-plugin--price-list .pl__tag { background: color-mix(in srgb, var(--tc-accent) 14%, var(--tc-bg)); }
+.theme-soft .tc-plugin--price-list .pl__note { text-align: center; font-style: italic; }
+
+/* two columns on wide screens, like a folded menu card */
+@media (min-width: 740px) {
+  .theme-soft .tc-plugin--price-list .pl__list { display: block; columns: 2; column-gap: 2.8em; }
+  .theme-soft .tc-plugin--price-list .pl__item { break-inside: avoid; margin-bottom: 1.2em; }
+}
+
+.theme-soft .tc-divider--ornament span::before { color: var(--tc-accent); }

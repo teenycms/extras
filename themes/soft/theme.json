@@ -1,32 +1,32 @@
 {
     "id": "soft",
-    "name": "Soft",
-    "description": "Friendly rounded shapes and gentle colours, for cafés, shops and small businesses",
+    "name": "Bistro",
+    "description": "Cafés and restaurants: a warm look with a proper printed-menu style. Pairs with the Menu plugin.",
     "order": 15,
     "dark": false,
     "defaults": {
-        "bg": "#fff8f1",
-        "surface": "#fdecdc",
-        "text": "#3a2e2a",
-        "muted": "#6f5a4f",
-        "accent": "#a9482a",
+        "bg": "#fcf6ec",
+        "surface": "#f4e6d2",
+        "text": "#2d2420",
+        "muted": "#6b5848",
+        "accent": "#a8492b",
         "accentText": "#ffffff",
-        "border": "#f2dfcf",
-        "headingFont": "humanist",
+        "border": "#ead6bd",
+        "headingFont": "classic",
         "bodyFont": "humanist",
-        "radius": 22,
-        "width": 1080,
+        "radius": 16,
+        "width": 1040,
         "fontSize": 17
     },
     "alt": {
-        "bg": "#201a17",
-        "surface": "#2c2420",
-        "text": "#f6ebe2",
-        "muted": "#bba596",
-        "accent": "#f08f72",
-        "accentText": "#201a17",
-        "border": "#3c322c"
+        "bg": "#221a15",
+        "surface": "#2f241c",
+        "text": "#f3e7da",
+        "muted": "#c3ab97",
+        "accent": "#e99472",
+        "accentText": "#221a15",
+        "border": "#40322a"
     },
     "author": "Teeny CMS",
-    "version": "1.1"
+    "version": "1.2"
 }
