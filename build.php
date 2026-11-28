@@ -86,21 +86,63 @@ foreach ($packs as $list => $zips) {
     echo basename($dest) . "  " . filesize($dest) . " bytes\n";
 }
 
-// a simple page listing everything, so people can download without the Studio
-$rows = static function (array $items, string $kind) use ($e): string {
+// copy the theme screenshots into the output, so the page can show how each theme looks
+$copyDir = static function (string $src, string $dst) use (&$copyDir): void {
+    if (!is_dir($src)) return;
+    @mkdir($dst, 0777, true);
+    foreach (scandir($src) as $f) {
+        if ($f === '.' || $f === '..') continue;
+        is_dir("$src/$f") ? $copyDir("$src/$f", "$dst/$f") : copy("$src/$f", "$dst/$f");
+    }
+};
+$copyDir("$root/screens", "$out/screens");
+$shotLabels = ['Home page', 'Inside page', 'Light & dark', 'On a phone'];
+
+// the strip of screenshots for one theme (clickable, opens full size)
+$gallery = static function (string $id, string $name) use ($e, $root, $shotLabels): string {
+    if (!is_dir("$root/screens/$id")) return '';
+    $g = '<div class="gal">';
+    for ($i = 1; $i <= 4; $i++) {
+        if (!is_file("$root/screens/$id/$i.jpg")) continue;
+        $src = 'screens/' . $e($id) . '/' . $i . '.jpg';
+        $cap = $e($name . ' theme, ' . strtolower($shotLabels[$i - 1] ?? 'screenshot'));
+        $g .= '<button class="shot" type="button" data-full="' . $src . '" aria-label="View larger: ' . $cap . '"><img src="' . $src . '" alt="' . $cap . '" loading="lazy" decoding="async"></button>';
+    }
+    return $g . '</div>';
+};
+
+// one theme card: colours, name, version, description, screenshots, and a download (extras only)
+$themeCard = static function (array $it, bool $builtin) use ($e, $gallery): string {
+    $c = $it['colors'];
+    $sw = '<span class="sw" style="background:' . $e($c['bg']) . ';color:' . $e($c['text']) . '"><b>Aa</b><i style="background:' . $e($c['accent']) . '"></i></span>';
+    $ver = isset($it['version']) && $it['version'] !== '' ? ' <span class="v">' . $e($it['version']) . '</span>' : '';
+    $action = $builtin
+        ? '<span class="tag">Comes with Teeny</span>'
+        : '<a class="dl" href="' . $e(basename($it['zip'])) . '" download>Download</a>';
+    return '<article class="card"><div class="card__head">' . $sw
+        . '<span class="t"><strong>' . $e($it['name']) . $ver . '</strong><small>' . $e($it['description']) . '</small></span>'
+        . $action . '</div>' . $gallery($it['id'], $it['name']) . '</article>' . "\n";
+};
+
+// plugins stay as a compact list (no screenshots)
+$rows = static function (array $items) use ($e): string {
     $h = '';
     foreach ($items as $it) {
-        $sw = '';
-        if ($kind === 'theme') {
-            $c = $it['colors'];
-            $sw = '<span class="sw" style="background:' . $e($c['bg']) . ';color:' . $e($c['text']) . '"><b>Aa</b><i style="background:' . $e($c['accent']) . '"></i></span>';
-        } else {
-            $sw = '<span class="sw sw--p">' . $e(strtoupper(substr($it['name'], 0, 1))) . '</span>';
-        }
+        $sw = '<span class="sw sw--p">' . $e(strtoupper(substr($it['name'], 0, 1))) . '</span>';
         $h .= '<li>' . $sw . '<span class="t"><strong>' . $e($it['name']) . ' <span class="v">' . $e($it['version']) . '</span></strong><small>' . $e($it['description']) . '</small></span>'
             . '<a class="dl" href="' . $e(basename($it['zip'])) . '" download>Download</a></li>' . "\n";
     }
     return $h;
+};
+
+// built-in themes ship with Teeny (not downloaded from here), shown so people can see every look
+$builtin = [
+    ['id' => 'minimal', 'name' => 'Minimal', 'description' => 'Clean white space, crisp sans-serif type', 'colors' => ['bg' => '#ffffff', 'text' => '#141414', 'accent' => '#141414']],
+    ['id' => 'dark', 'name' => 'Dark', 'description' => 'Deep charcoal with soft, glowing contrast', 'colors' => ['bg' => '#0f0f11', 'text' => '#ededee', 'accent' => '#c7b9ff']],
+    ['id' => 'luxury', 'name' => 'Luxury', 'description' => 'Ivory, bronze and elegant serif type', 'colors' => ['bg' => '#f7f3ec', 'text' => '#1f1b16', 'accent' => '#7d6238']],
+];
+$themeCards = static function (array $items, bool $b) use ($themeCard): string {
+    $h = ''; foreach ($items as $it) $h .= $themeCard($it, $b); return $h;
 };
 $page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Themes and plugins · Teeny CMS</title><meta name="description" content="Official themes and plugins for Teeny CMS.">
@@ -118,22 +160,43 @@ li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px sol
 .sw i{position:absolute;left:8px;bottom:6px;width:16px;height:4px;border-radius:2px}.sw--p{background:var(--bg);color:var(--accent)}
 .t{flex:1;min-width:0;display:flex;flex-direction:column}.t small{color:var(--muted);font-size:14px}
 .v{display:inline-block;margin-left:4px;padding:0 6px;border-radius:5px;background:var(--bg);color:var(--muted);font:500 12px/1.6 ui-monospace,Consolas,monospace;vertical-align:2px}
-.dl{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--ink);min-height:40px;display:inline-flex;align-items:center}
+.dl{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--ink);min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .dl:hover,.dl:focus-visible{border-color:var(--accent);outline:none}
 .packs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-@media (max-width:520px){li{flex-wrap:wrap}.t{flex-basis:calc(100% - 62px)}li .dl{margin-left:62px}}
+.cards{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card__head{display:flex;align-items:center;gap:14px}
+.tag{flex:none;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.gal{display:flex;gap:10px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.shot{flex:none;width:210px;height:150px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.shot:hover,.shot:focus-visible{border-color:var(--accent);outline:none}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:20px;z-index:50;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:min(1100px,96vw);max-height:94vh;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+@media (max-width:520px){li{flex-wrap:wrap}.t{flex-basis:calc(100% - 62px)}li .dl{margin-left:62px}.shot{width:170px;height:124px}}
 </style></head><body><main>
 <p><a href="https://teenycms.github.io">Teeny CMS</a></p>
 <h1>Themes and plugins</h1>
 <p>Official extras for Teeny CMS. The easiest way to add one is in your Studio: <strong>Style → Get more themes</strong> or <strong>Plugins → Get more plugins</strong>. Updates show up there too.</p>
-<p>You can also download a .zip here and upload it in your Studio. Themes contain only design files, and plugins can’t run code on your server.</p>
+<p>You can also download a .zip here and upload it in your Studio. Themes contain only design files, and plugins can’t run code on your server. Tap any screenshot to see it larger.</p>
 <div class="packs"><a class="dl" href="teeny-themes.zip" download>All themes (.zip)</a><a class="dl" href="teeny-plugins.zip" download>All plugins (.zip)</a></div>
-<h2>Themes</h2>
-<ul>' . "\n" . $rows($catalog['themes'], 'theme') . '</ul>
+<h2>Downloadable themes</h2>
+<div class="cards">' . "\n" . $themeCards($catalog['themes'], false) . '</div>
+<h2>Built-in themes</h2>
+<p>These three come with Teeny already. No download needed: pick them under <strong>Style</strong>.</p>
+<div class="cards">' . "\n" . $themeCards($builtin, true) . '</div>
 <h2>Plugins</h2>
-<ul>' . "\n" . $rows($catalog['plugins'], 'plugin') . '</ul>
+<ul>' . "\n" . $rows($catalog['plugins']) . '</ul>
 <p style="margin-top:32px">Need Teeny itself? <a href="https://github.com/teenycms/teeny/releases/latest">Download the latest version</a>. Source of these extras: <a href="https://github.com/teenycms/extras">github.com/teenycms/extras</a>.</p>
-</main></body></html>
+</main>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""></div>
+<script>
+(function(){var lb=document.getElementById("lb"),im=document.getElementById("lbimg");
+document.addEventListener("click",function(e){var b=e.target.closest("[data-full]");if(b){im.src=b.getAttribute("data-full");lb.hidden=false;return;}if(!lb.hidden&&(e.target===lb||e.target===im))lb.hidden=true;});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){lb.hidden=true;}});})();
+</script>
+</body></html>
 ';
 file_put_contents("$out/index.html", $page);
 echo "catalog.json and index.html written (latest Teeny $latest)\n";
