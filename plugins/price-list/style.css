@@ -10,7 +10,11 @@
 .pl__price { font-weight: 600; }
 .pl__desc { margin: .2em 0 0; color: var(--tc-muted); font-size: .92em; }
 .pl__note { margin-top: 1.4em; font-size: .88em; color: var(--tc-muted); }
-.pl__img { display: none; }
+
+/* A photo shows beside its item in any layout, as soon as one is added. */
+.pl__img { flex: 0 0 auto; width: 64px; height: 64px; object-fit: cover; border-radius: var(--tc-radius); background: var(--tc-surface); }
+.pl__item:has(.pl__img) { display: flex; align-items: center; gap: .9em; }
+.pl__item:has(.pl__img) .pl__body { flex: 1; min-width: 0; }
 
 /* Two columns and Cards get a little more room and a responsive grid. */
 .pl--two, .pl--cards { max-width: 900px; }
@@ -18,8 +22,3 @@
 
 .pl--cards .pl__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1em; }
 .pl--cards .pl__item { border: 1px solid var(--tc-border); border-radius: var(--tc-radius); padding: 1em 1.1em; }
-
-/* With photos: a thumbnail beside each item. */
-.pl--photos .pl__item { display: flex; align-items: center; gap: .9em; }
-.pl--photos .pl__img { display: block; flex: 0 0 auto; width: 64px; height: 64px; object-fit: cover; border-radius: var(--tc-radius); background: var(--tc-surface); }
-.pl--photos .pl__body { flex: 1; min-width: 0; }

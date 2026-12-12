@@ -1,8 +1,8 @@
 {
     "id": "image-slider",
     "name": "Image slider",
-    "description": "A photo slideshow with arrows, dots and optional autoplay. Swipe or fade between slides, each with a caption and an optional link. Runs in a secure sandbox.",
-    "version": "1.1",
+    "description": "A photo slideshow with arrows, dots and optional autoplay. Swipe, fade, carousel or stack them vertically, each slide with a caption and an optional link. Runs in a secure sandbox.",
+    "version": "1.3",
     "author": "Teeny CMS",
     "section": {
         "label": "Image slider",
@@ -13,7 +13,9 @@
                 "label": "Style",
                 "options": {
                     "swipe": "Swipe",
-                    "fade": "Fade"
+                    "fade": "Fade",
+                    "carousel": "Carousel",
+                    "vertical": "Vertical"
                 }
             },
             "autoplay": {

@@ -1,8 +1,8 @@
 {
     "id": "price-list",
     "name": "Menu or price list",
-    "description": "Dishes, drinks or services with descriptions, prices and little tags like \"Vegan\" or \"New\". Shown as a classic list, two columns, cards or with photos.",
-    "version": "1.2",
+    "description": "Dishes, drinks or services with descriptions, prices and little tags like \"Vegan\" or \"New\". Shown as a classic list, two columns or cards. Add a photo to any item and it appears beside it.",
+    "version": "1.3",
     "author": "Teeny CMS",
     "section": {
         "label": "Menu or price list",
@@ -19,8 +19,7 @@
                 "options": {
                     "classic": "Classic list",
                     "two": "Two columns",
-                    "cards": "Cards",
-                    "photos": "With photos"
+                    "cards": "Cards"
                 }
             },
             "items": {
@@ -50,7 +49,7 @@
                     },
                     "image": {
                         "type": "image",
-                        "label": "Photo (shown in the With photos layout)"
+                        "label": "Photo (optional)"
                     }
                 }
             },

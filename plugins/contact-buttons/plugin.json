@@ -1,24 +1,45 @@
 {
     "id": "contact-buttons",
     "name": "Contact buttons",
-    "description": "WhatsApp, call and email buttons as a tidy row or a floating corner bubble, easy to tap on phones.",
-    "version": "1.2",
+    "description": "A floating WhatsApp, call and email bubble for the corner of every page, or a tidy inline row. Pick the shape, the corner and even a custom logo.",
+    "version": "1.3",
     "author": "Teeny CMS",
     "section": {
         "label": "Contact buttons",
-        "desc": "WhatsApp, call and email",
+        "desc": "Floating WhatsApp, call and email bubble",
         "fields": {
             "display": {
                 "type": "select",
                 "label": "Display",
                 "options": {
-                    "inline": "Inline row",
-                    "float": "Floating bubble (this page only)"
+                    "float": "Floating bubble (this page only)",
+                    "inline": "Inline row"
+                }
+            },
+            "shape": {
+                "type": "select",
+                "label": "Bubble shape",
+                "options": {
+                    "pill": "Pill (icon and label)",
+                    "round": "Round (icon only)",
+                    "box": "Box (icon only)"
+                }
+            },
+            "position": {
+                "type": "select",
+                "label": "Bubble position",
+                "options": {
+                    "br": "Bottom right",
+                    "bl": "Bottom left",
+                    "mr": "Middle right",
+                    "ml": "Middle left",
+                    "tr": "Top right",
+                    "tl": "Top left"
                 }
             },
             "title": {
                 "type": "text",
-                "label": "Title (optional)",
+                "label": "Title (optional, shown above the inline row)",
                 "max": 80
             },
             "whatsapp": {
@@ -32,10 +53,25 @@
             "email": {
                 "type": "url",
                 "label": "Email link (e.g. mailto:hello@example.com)"
+            },
+            "logo": {
+                "type": "image",
+                "label": "Custom bubble logo (optional, e.g. Telegram)"
+            },
+            "customlink": {
+                "type": "url",
+                "label": "Custom bubble link (used with the logo above)"
+            },
+            "customlabel": {
+                "type": "text",
+                "label": "Custom bubble label (optional)",
+                "max": 20
             }
         },
         "defaults": {
-            "display": "inline",
+            "display": "float",
+            "shape": "pill",
+            "position": "br",
             "title": "Talk to us",
             "whatsapp": "https://wa.me/60123456789",
             "phone": "tel:+60123456789",

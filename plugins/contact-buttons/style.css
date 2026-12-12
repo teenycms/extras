@@ -1,16 +1,42 @@
 /* Every rule here only applies inside this plugin's own section. */
 .cb { text-align: inherit; }
 .cb__title { font-size: 1.5em; margin-bottom: .7em; }
+
+/* Inline row (the alternative to the floating bubble). */
 .cb__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; max-width: 680px; margin-inline: var(--tc-ml, 0) var(--tc-mr, auto); }
-.cb__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2em; padding: .6em 1.2em; border-radius: var(--tc-radius); border: 1px solid var(--tc-border); background: var(--tc-surface); color: var(--tc-text); font-weight: 600; text-align: center; text-decoration: none; }
+.cb__btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 3.2em; padding: .6em 1.2em; border-radius: var(--tc-radius); border: 1px solid var(--tc-border); background: var(--tc-surface); color: var(--tc-text); font-weight: 600; text-align: center; text-decoration: none; }
 .cb__btn:hover { border-color: var(--tc-accent); color: var(--tc-accent); }
+.cb__ic { width: 22px; height: 22px; flex: 0 0 auto; }
+.cb__logo { width: 24px; height: 24px; flex: 0 0 auto; object-fit: contain; border-radius: 4px; }
 .cb__btn--wa { background: #15803d; border-color: #15803d; color: #fff; }
 .cb__btn--wa:hover { background: #116a32; color: #fff; }
 
 /* Floating bubble: a sticky corner stack instead of an in-page row. */
-.cb--float { position: fixed; right: 1rem; bottom: 1rem; z-index: 900; }
+.cb--float { position: fixed; z-index: 900; }
 .cb--float .cb__title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
-.cb--float .cb__row { display: flex; flex-direction: column; gap: 8px; max-width: none; margin: 0; }
-.cb--float .cb__btn { min-height: 0; padding: .6em 1.1em; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
-/* Keep clear of the visitor light/dark switch when the theme shows it. */
-body:has(.tc-scheme-toggle) .cb--float { bottom: 74px; }
+.cb--float .cb__row { display: flex; flex-direction: column; gap: 10px; max-width: none; margin: 0; }
+.cb--float .cb__btn { min-height: 0; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+/* In the bubble, phone and email take the theme accent so they read as buttons. */
+.cb--float .cb__btn--phone, .cb--float .cb__btn--email { background: var(--tc-accent); border-color: var(--tc-accent); color: #fff; }
+.cb--float .cb__btn--phone:hover, .cb--float .cb__btn--email:hover, .cb--float .cb__btn--wa:hover { color: #fff; filter: brightness(.94); }
+
+/* Shapes (floating only). */
+.cb--float.cb--pill .cb__btn { border-radius: 999px; padding: .6em 1.1em; }
+.cb--float.cb--round .cb__btn, .cb--float.cb--box .cb__btn { width: 56px; height: 56px; padding: 0; gap: 0; }
+.cb--float.cb--round .cb__btn { border-radius: 50%; }
+.cb--float.cb--box .cb__btn { border-radius: 16px; }
+/* Icon-only shapes keep the label for screen readers but hide it on screen. */
+.cb--float.cb--round .cb__label, .cb--float.cb--box .cb__label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+
+/* Positions (floating only). Each bubble stack hugs the matching edge. */
+.cb--float.cb--pos-br { right: 1rem; bottom: 1rem; }
+.cb--float.cb--pos-bl { left: 1rem; bottom: 1rem; }
+.cb--float.cb--pos-tr { right: 1rem; top: 1rem; }
+.cb--float.cb--pos-tl { left: 1rem; top: 1rem; }
+.cb--float.cb--pos-mr { right: 1rem; top: 50%; transform: translateY(-50%); }
+.cb--float.cb--pos-ml { left: 1rem; top: 50%; transform: translateY(-50%); }
+.cb--float.cb--pos-br .cb__row, .cb--float.cb--pos-tr .cb__row, .cb--float.cb--pos-mr .cb__row { align-items: flex-end; }
+.cb--float.cb--pos-bl .cb__row, .cb--float.cb--pos-tl .cb__row, .cb--float.cb--pos-ml .cb__row { align-items: flex-start; }
+
+/* Keep clear of the visitor light/dark switch when the bubble sits bottom-right. */
+body:has(.tc-scheme-toggle) .cb--float.cb--pos-br { bottom: 74px; }
