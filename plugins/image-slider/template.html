@@ -1,7 +1,9 @@
-<div class="sl" role="region" aria-roledescription="carousel" aria-label="Photos">
+<div class="sl sl--{{style}} sl--cap-{{caption}}" data-style="{{style}}" data-autoplay="{{autoplay}}" role="region" aria-roledescription="carousel" aria-label="Photos">
   <div class="sl__track">
     {{#slides}}
-    <figure class="sl__slide">{{#image}}<img src="{{image}}" alt="{{caption}}">{{/image}}{{^image}}<div class="sl__empty">Choose an image</div>{{/image}}{{#caption}}<figcaption>{{caption}}</figcaption>{{/caption}}</figure>
+    <figure class="sl__slide">
+      <div class="sl__media">{{#image}}{{#link}}<a class="sl__link" href="{{link}}"><img src="{{image}}" alt="{{caption}}"></a>{{/link}}{{^link}}<img src="{{image}}" alt="{{caption}}">{{/link}}{{/image}}{{^image}}<div class="sl__empty">Choose an image</div>{{/image}}</div>{{#caption}}<figcaption>{{caption}}</figcaption>{{/caption}}
+    </figure>
     {{/slides}}
   </div>
   <div class="sl__dots"></div>

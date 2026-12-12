@@ -1,10 +1,13 @@
-<section class="pl">
+<section class="pl pl--{{layout}}">
   {{#title}}<h2 class="pl__title">{{title}}</h2>{{/title}}
   <ul class="pl__list">
     {{#items}}
     <li class="pl__item">
-      <div class="pl__head"><span class="pl__name">{{name}}</span>{{#tag}}<span class="pl__tag">{{tag}}</span>{{/tag}}<span class="pl__dots"></span><span class="pl__price">{{price}}</span></div>
-      {{#desc}}<p class="pl__desc">{{desc}}</p>{{/desc}}
+      {{#image}}<img class="pl__img" src="{{image}}" alt="">{{/image}}
+      <div class="pl__body">
+        <div class="pl__head"><span class="pl__name">{{name}}</span>{{#tag}}<span class="pl__tag">{{tag}}</span>{{/tag}}<span class="pl__dots"></span><span class="pl__price">{{price}}</span></div>
+        {{#desc}}<p class="pl__desc">{{desc}}</p>{{/desc}}
+      </div>
     </li>
     {{/items}}
   </ul>

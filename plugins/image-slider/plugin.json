@@ -1,13 +1,38 @@
 {
     "id": "image-slider",
     "name": "Image slider",
-    "description": "Swipeable photos with arrows and dots. Interactive, and runs in a secure sandbox.",
-    "version": "1.0",
+    "description": "A photo slideshow with arrows, dots and optional autoplay. Swipe or fade between slides, each with a caption and an optional link. Runs in a secure sandbox.",
+    "version": "1.1",
     "author": "Teeny CMS",
     "section": {
         "label": "Image slider",
         "desc": "Swipeable photos",
         "fields": {
+            "style": {
+                "type": "select",
+                "label": "Style",
+                "options": {
+                    "swipe": "Swipe",
+                    "fade": "Fade"
+                }
+            },
+            "autoplay": {
+                "type": "select",
+                "label": "Autoplay",
+                "options": {
+                    "off": "Off",
+                    "on": "On"
+                }
+            },
+            "caption": {
+                "type": "select",
+                "label": "Captions",
+                "options": {
+                    "below": "Below the photo",
+                    "overlay": "Over the photo",
+                    "none": "Hidden"
+                }
+            },
             "slides": {
                 "type": "list",
                 "label": "Slides",
@@ -21,11 +46,18 @@
                         "type": "text",
                         "label": "Caption",
                         "max": 120
+                    },
+                    "link": {
+                        "type": "url",
+                        "label": "Link (optional)"
                     }
                 }
             }
         },
         "defaults": {
+            "style": "swipe",
+            "autoplay": "off",
+            "caption": "overlay",
             "slides": [
                 {
                     "image": "",

@@ -6,3 +6,11 @@
 .cb__btn:hover { border-color: var(--tc-accent); color: var(--tc-accent); }
 .cb__btn--wa { background: #15803d; border-color: #15803d; color: #fff; }
 .cb__btn--wa:hover { background: #116a32; color: #fff; }
+
+/* Floating bubble: a sticky corner stack instead of an in-page row. */
+.cb--float { position: fixed; right: 1rem; bottom: 1rem; z-index: 900; }
+.cb--float .cb__title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+.cb--float .cb__row { display: flex; flex-direction: column; gap: 8px; max-width: none; margin: 0; }
+.cb--float .cb__btn { min-height: 0; padding: .6em 1.1em; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+/* Keep clear of the visitor light/dark switch when the theme shows it. */
+body:has(.tc-scheme-toggle) .cb--float { bottom: 74px; }

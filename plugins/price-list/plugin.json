@@ -1,8 +1,8 @@
 {
     "id": "price-list",
     "name": "Menu or price list",
-    "description": "Dishes, drinks or services with descriptions, prices and little tags like \"Vegan\" or \"New\".",
-    "version": "1.1",
+    "description": "Dishes, drinks or services with descriptions, prices and little tags like \"Vegan\" or \"New\". Shown as a classic list, two columns, cards or with photos.",
+    "version": "1.2",
     "author": "Teeny CMS",
     "section": {
         "label": "Menu or price list",
@@ -12,6 +12,16 @@
                 "type": "text",
                 "label": "Title",
                 "max": 80
+            },
+            "layout": {
+                "type": "select",
+                "label": "Layout",
+                "options": {
+                    "classic": "Classic list",
+                    "two": "Two columns",
+                    "cards": "Cards",
+                    "photos": "With photos"
+                }
             },
             "items": {
                 "type": "list",
@@ -37,6 +47,10 @@
                         "type": "text",
                         "label": "Tag (optional, e.g. Vegan)",
                         "max": 20
+                    },
+                    "image": {
+                        "type": "image",
+                        "label": "Photo (shown in the With photos layout)"
                     }
                 }
             },
@@ -48,6 +62,7 @@
         },
         "defaults": {
             "title": "Breakfast",
+            "layout": "classic",
             "items": [
                 {
                     "name": "Sourdough toast",

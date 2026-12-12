@@ -1,13 +1,21 @@
 {
     "id": "contact-buttons",
     "name": "Contact buttons",
-    "description": "WhatsApp, call and email buttons in one tidy row, easy to tap on phones.",
-    "version": "1.1",
+    "description": "WhatsApp, call and email buttons as a tidy row or a floating corner bubble, easy to tap on phones.",
+    "version": "1.2",
     "author": "Teeny CMS",
     "section": {
         "label": "Contact buttons",
         "desc": "WhatsApp, call and email",
         "fields": {
+            "display": {
+                "type": "select",
+                "label": "Display",
+                "options": {
+                    "inline": "Inline row",
+                    "float": "Floating bubble (this page only)"
+                }
+            },
             "title": {
                 "type": "text",
                 "label": "Title (optional)",
@@ -27,6 +35,7 @@
             }
         },
         "defaults": {
+            "display": "inline",
             "title": "Talk to us",
             "whatsapp": "https://wa.me/60123456789",
             "phone": "tel:+60123456789",

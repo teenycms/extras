@@ -2,13 +2,33 @@ html, body { margin: 0; }
 .sl { position: relative; overflow: hidden; border-radius: var(--tc-radius, 8px); background: var(--tc-surface, #f2f2f2); }
 .sl__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .sl__track::-webkit-scrollbar { display: none; }
-.sl__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; position: relative; aspect-ratio: 16 / 9; }
-.sl__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; position: relative; }
+.sl__media { position: relative; aspect-ratio: 16 / 9; }
+.sl__link { display: block; width: 100%; height: 100%; }
+.sl__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sl__empty { display: grid; place-items: center; height: 100%; color: #888; font: 14px system-ui, sans-serif; }
-.sl__slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2em 1.1em .9em; color: #fff; font: 15px/1.4 system-ui, sans-serif; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+
+/* Captions: over the photo, below it, or hidden. */
+.sl__slide figcaption { font: 15px/1.4 system-ui, sans-serif; }
+.sl--cap-overlay .sl__slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2em 1.1em .9em; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.sl--cap-below .sl__slide figcaption { padding: .7em 1em; color: var(--tc-text, #111); background: var(--tc-surface, #fff); }
+.sl--cap-none .sl__slide figcaption { display: none; }
+
+/* Fade style: stack the slides and cross-fade between them. */
+.sl--fade .sl__track { display: block; overflow: hidden; }
+.sl--fade .sl__slide { position: absolute; top: 0; left: 0; width: 100%; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.sl--fade .sl__slide.is-active { position: relative; opacity: 1; pointer-events: auto; }
+
 .sl__nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.88); color: #111; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 .sl__nav--prev { left: 12px; } .sl__nav--next { right: 12px; }
 .sl__nav[hidden] { display: none; }
 .sl__dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
 .sl__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; }
 .sl__dots button[aria-current="true"] { background: #fff; }
+
+/* With captions below, dots sit under the slider (not over the caption text). */
+.sl--cap-below .sl__dots { position: static; padding: .6em 0; }
+.sl--cap-below .sl__dots button { background: var(--tc-border, #ccc); }
+.sl--cap-below .sl__dots button[aria-current="true"] { background: var(--tc-accent, #333); }
+
+@media (prefers-reduced-motion: reduce) { .sl--fade .sl__slide { transition: none; } }
