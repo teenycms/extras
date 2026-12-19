@@ -1,8 +1,8 @@
 {
     "id": "image-slider",
     "name": "Image slider",
-    "description": "A photo slideshow with 19 styles, from a simple swipe to coverflow, split-flap and a lightbox gallery. Arrows, dots, captions, links and optional autoplay. Runs in a secure sandbox.",
-    "version": "2.1",
+    "description": "A photo slideshow with 20 styles, from a simple swipe to coverflow, split-flap, a device frame and a lightbox gallery. Arrows, dots, captions, links and optional autoplay. Runs in a secure sandbox.",
+    "version": "2.2",
     "author": "Teeny CMS",
     "section": {
         "label": "Image slider",
@@ -30,7 +30,17 @@
                     "cube": "Cube",
                     "accordion": "Accordion",
                     "polaroid": "Polaroid",
-                    "feature": "Feature tabs"
+                    "feature": "Feature tabs",
+                    "device": "Device frame"
+                }
+            },
+            "frame": {
+                "type": "select",
+                "label": "Device frame (for the device style)",
+                "options": {
+                    "browser": "Browser window",
+                    "phone": "Phone",
+                    "laptop": "Laptop"
                 }
             },
             "shape": {
@@ -100,6 +110,7 @@
         },
         "defaults": {
             "style": "slide",
+            "frame": "browser",
             "shape": "auto",
             "autoplay": "off",
             "caption": "overlay",

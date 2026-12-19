@@ -15,11 +15,13 @@
  * verifies the committed widget files begin with a valid header and end with the
  * current adapter, so a hand-edit that bypasses this script is caught either way.
  *
- * Default dist path: ./vendor (a pinned copy of the exact TeenySlider dist this
- * plugin ships, committed alongside the plugin so the build is reproducible and the
- * plugin tracks the library on purpose, never by accident). To upgrade the library,
- * drop the new teenyslider.min.js / .css into ./vendor (or pass the teenyslider/dist
- * path as the argument / TEENYSLIDER_DIST), then re-run this script.
+ * Default dist path: ./vendor (a pinned, purpose-built TeenySlider bundle this plugin
+ * ships: core + only the library styles the plugin exposes, not all 30, so widget.css
+ * stays under the 30 KB sanitizer cap. Built by vendor/build.sh and committed alongside
+ * the plugin so the build is reproducible and the plugin tracks the library on purpose,
+ * never by accident). To change the styles or upgrade the library, edit the style list in
+ * vendor/build.sh and run it (or drop a teenyslider.min.js / .css into ./vendor, or pass a
+ * teenyslider/dist path as the argument / TEENYSLIDER_DIST), then re-run this script.
  * After a real run: add any new styles to plugin.json, raise its version, and rebuild
  * the catalog (php build.php <out>) to check the plugin zip stays under 250 KB.
  */

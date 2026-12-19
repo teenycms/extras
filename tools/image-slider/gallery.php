@@ -67,7 +67,7 @@ $blurbs = [
   'gallery'=>'A grid that opens photos full size.','flap'=>'A split-flap board with a title and text.',
   'stories'=>'Full-height tap-through, like Stories.','cube'=>'A 3D cube that rotates between photos.',
   'accordion'=>'Panels that expand as you point at them.','polaroid'=>'Scattered polaroid prints.',
-  'feature'=>'Tabbed panels with a title and text.',
+  'feature'=>'Tabbed panels with a title and text.','device'=>'Photos in a browser, phone or laptop frame.',
 ];
 
 $types = ['style'=>'select','shape'=>'select','autoplay'=>'select','caption'=>'select','slides'=>'list'];
