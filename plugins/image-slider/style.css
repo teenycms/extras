@@ -1,2 +1,1 @@
-/* Every rule here only applies inside this plugin's own section. */
-.sl { position: relative; }
+/* The slider renders in the sandboxed widget frame; its styles live in widget.css. */

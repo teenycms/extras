@@ -1,0 +1,39 @@
+
+
+/* ============================================================================
+   Teeny image-slider styles. TeenySlider (bundled above) draws most styles;
+   the rules below bridge it to the theme, style the empty state and captions,
+   and draw the legacy "Vertical" style, which TeenySlider does not provide.
+   ========================================================================== */
+
+/* The frame auto-sizes to the slider, so the document itself must never scroll. */
+html, body { margin: 0; overflow: hidden; }
+
+/* Make TeenySlider follow the active theme. */
+.tc-slider {
+  --ts-accent: var(--tc-accent, #b45309);
+  --ts-radius: var(--tc-radius, 8px);
+  --ts-ui: var(--tc-surface, #fff);
+  --ts-ui-fg: var(--tc-text, #111);
+}
+
+/* Before a photo is chosen. */
+.tc-slide__empty { display: grid; place-items: center; aspect-ratio: 16 / 9; min-height: 180px; color: #888; background: var(--tc-surface, #f2f2f2); font: 14px system-ui, sans-serif; border-radius: var(--tc-radius, 8px); }
+
+/* Captions: hidden, or forced below the photo (over the photo is the default). */
+.tc-slider[data-caption="none"] figcaption { display: none; }
+.tc-slider:not([data-style="vertical"])[data-caption="below"] figcaption { position: static; background: var(--tc-surface, #fff); color: var(--tc-text, #111); padding: .6em .85em; }
+
+/* ---- Vertical style: photos move up and down inside a fixed 16:9 box. ---- */
+.tc-slider[data-style="vertical"] { position: relative; overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; aspect-ratio: var(--ts-ratio, 16 / 9); border-radius: var(--tc-radius, 8px); background: var(--tc-surface, #f2f2f2); scrollbar-width: none; }
+.tc-slider[data-style="vertical"]::-webkit-scrollbar { display: none; }
+.tc-slider[data-style="vertical"] .tc-slide { margin: 0; min-height: 0; height: 100%; scroll-snap-align: center; position: relative; }
+.tc-slider[data-style="vertical"] .tc-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tc-slider[data-style="vertical"] figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2em 1.1em .9em; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); font: 15px/1.4 system-ui, sans-serif; }
+.tc-vert__nav { position: absolute; left: 50%; transform: translateX(-50%); width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.88); color: #111; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); z-index: 2; }
+.tc-vert__nav--prev { top: 12px; }
+.tc-vert__nav--next { bottom: 12px; }
+.tc-vert__nav[hidden] { display: none; }
+.tc-vert__dots { position: absolute; top: 0; bottom: 0; right: 10px; display: flex; flex-direction: column; justify-content: center; gap: 6px; z-index: 2; }
+.tc-vert__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; }
+.tc-vert__dots button[aria-current="true"] { background: #fff; }

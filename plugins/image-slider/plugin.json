@@ -1,21 +1,47 @@
 {
     "id": "image-slider",
     "name": "Image slider",
-    "description": "A photo slideshow with arrows, dots and optional autoplay. Swipe, fade, carousel or stack them vertically, each slide with a caption and an optional link. Runs in a secure sandbox.",
-    "version": "1.3",
+    "description": "A photo slideshow with 19 styles, from a simple swipe to coverflow, split-flap and a lightbox gallery. Arrows, dots, captions, links and optional autoplay. Runs in a secure sandbox.",
+    "version": "2.1",
     "author": "Teeny CMS",
     "section": {
         "label": "Image slider",
-        "desc": "Swipeable photos",
+        "desc": "Slideshows, carousels and galleries",
         "fields": {
             "style": {
                 "type": "select",
                 "label": "Style",
                 "options": {
-                    "swipe": "Swipe",
+                    "slide": "Slide",
                     "fade": "Fade",
                     "carousel": "Carousel",
-                    "vertical": "Vertical"
+                    "vertical": "Vertical",
+                    "filmstrip": "Filmstrip",
+                    "thumbs": "Thumbnails",
+                    "thumbs-vertical": "Thumbnails (side)",
+                    "autoplay": "Autoplay with progress",
+                    "zoom": "Zoom (Ken Burns)",
+                    "coverflow": "Coverflow",
+                    "stack": "Stack of cards",
+                    "ticker": "Ticker",
+                    "gallery": "Gallery (lightbox)",
+                    "flap": "Split-flap board",
+                    "stories": "Stories",
+                    "cube": "Cube",
+                    "accordion": "Accordion",
+                    "polaroid": "Polaroid",
+                    "feature": "Feature tabs"
+                }
+            },
+            "shape": {
+                "type": "select",
+                "label": "Shape",
+                "options": {
+                    "auto": "Auto (per style)",
+                    "wide": "Landscape (16:9)",
+                    "square": "Square (1:1)",
+                    "portrait": "Portrait (4:5)",
+                    "tall": "Tall (9:16)"
                 }
             },
             "autoplay": {
@@ -23,7 +49,9 @@
                 "label": "Autoplay",
                 "options": {
                     "off": "Off",
-                    "on": "On"
+                    "slow": "Slow",
+                    "medium": "Medium",
+                    "fast": "Fast"
                 }
             },
             "caption": {
@@ -52,12 +80,27 @@
                     "link": {
                         "type": "url",
                         "label": "Link (optional)"
+                    },
+                    "title": {
+                        "type": "text",
+                        "label": "Title (for the split-flap and feature styles)",
+                        "max": 60
+                    },
+                    "text": {
+                        "type": "text",
+                        "label": "Text (for the feature style)",
+                        "max": 160
+                    },
+                    "thumb": {
+                        "type": "image",
+                        "label": "Thumbnail (for the thumbnails styles, optional)"
                     }
                 }
             }
         },
         "defaults": {
-            "style": "swipe",
+            "style": "slide",
+            "shape": "auto",
             "autoplay": "off",
             "caption": "overlay",
             "slides": [

@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check the image-slider bundle is in sync with its sources
+        run: php tools/image-slider/bundle.php --check
       - name: Find the latest Teeny version
         env:
           GH_TOKEN: ${{ github.token }}
