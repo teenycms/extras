@@ -16,7 +16,7 @@ You can also download a .zip from the [download page](https://teenycms.github.io
 |---|---|
 | `themes/` | One folder per theme: `theme.json` and `theme.css` |
 | `plugins/` | One folder per plugin: `plugin.json`, `template.html`, `style.css` and, for interactive plugins, `widget.js` |
-| `tools/` | Maintainer scripts, kept out of the published zips. `image-slider/bundle.php` rebuilds the plugin's bundled TeenySlider copy from the pinned `vendor/` dist; `--check` runs in CI so the bundle cannot drift |
+| `tools/` | Maintainer scripts, kept out of the published zips. `image-slider/bundle.php` rebuilds the plugin's bundled TeenySlider copy from the pinned `vendor/` dist (`--check` runs in CI so it cannot drift); `image-slider/gallery.php` regenerates the live styles gallery at `teenycms.github.io/slider-styles/` |
 | `build.php` | Builds the zips, `catalog.json` and the download page |
 
 ## Publishing
