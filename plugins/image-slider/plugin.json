@@ -2,7 +2,7 @@
     "id": "image-slider",
     "name": "Image slider",
     "description": "A photo slideshow with 20 styles, from a simple swipe to coverflow, split-flap, a device frame and a lightbox gallery. Arrows, dots, captions, links and optional autoplay. Runs in a secure sandbox.",
-    "version": "2.2",
+    "version": "2.3",
     "author": "Teeny CMS",
     "section": {
         "label": "Image slider",

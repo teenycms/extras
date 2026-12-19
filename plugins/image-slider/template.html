@@ -1,6 +1,6 @@
 <div class="tc-slider" data-style="{{style}}" data-autoplay="{{autoplay}}" data-caption="{{caption}}" data-shape="{{shape}}" data-device="{{frame}}">
   {{#slides}}
-  <figure class="tc-slide"{{#title}} data-title="{{title}}"{{/title}}{{#text}} data-text="{{text}}"{{/text}}{{#thumb}} data-thumb="{{thumb}}"{{/thumb}}>
+  <figure class="tc-slide" data-title="{{title}}" data-text="{{text}}" data-thumb="{{thumb}}">
     {{#image}}{{#link}}<a href="{{link}}"><img src="{{image}}" alt="{{caption}}" loading="lazy"></a>{{/link}}{{^link}}<img src="{{image}}" alt="{{caption}}" loading="lazy">{{/link}}{{/image}}{{^image}}<span class="tc-slide__empty">Choose an image</span>{{/image}}{{#caption}}<figcaption>{{caption}}</figcaption>{{/caption}}
   </figure>
   {{/slides}}
