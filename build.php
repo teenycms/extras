@@ -32,7 +32,7 @@ function zipFolder(string $dir, string $top, string $dest): void
 {
     @unlink($dest);
     $z = new ZipArchive();
-    $z->open($dest, ZipArchive::CREATE);
+    if ($z->open($dest, ZipArchive::CREATE) !== true) { fwrite(STDERR, "Could not create $dest\n"); exit(1); }
     $files = [];
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)) as $f) $files[] = $f->getPathname();
     sort($files);
@@ -78,7 +78,7 @@ foreach ($packs as $list => $zips) {
     $dest = "$out/teeny-$list.zip";
     @unlink($dest);
     $z = new ZipArchive();
-    $z->open($dest, ZipArchive::CREATE);
+    if ($z->open($dest, ZipArchive::CREATE) !== true) { fwrite(STDERR, "Could not create $dest\n"); exit(1); }
     foreach ($zips as $f) { $z->addFile($f, "teeny-$list/" . basename($f)); $z->setMtimeName("teeny-$list/" . basename($f), 1735689600); }
     $z->addFromString("teeny-$list/README.txt", $readme[$list]);
     $z->setMtimeName("teeny-$list/README.txt", 1735689600);
@@ -92,7 +92,8 @@ $copyDir = static function (string $src, string $dst) use (&$copyDir): void {
     @mkdir($dst, 0777, true);
     foreach (scandir($src) as $f) {
         if ($f === '.' || $f === '..') continue;
-        is_dir("$src/$f") ? $copyDir("$src/$f", "$dst/$f") : copy("$src/$f", "$dst/$f");
+        if (is_dir("$src/$f")) $copyDir("$src/$f", "$dst/$f");
+        elseif (!copy("$src/$f", "$dst/$f")) { fwrite(STDERR, "Could not copy $src/$f\n"); exit(1); }
     }
 };
 $copyDir("$root/screens", "$out/screens");

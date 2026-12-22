@@ -51,8 +51,9 @@ foreach ($pics as $i=>$g){
 $P = fn($n)=>'../img/p'.$n.'.svg';
 
 // ---- copy the real plugin engine under a non-"widget" filename ----
-copy("$PL/widget.js",  "$OUT/engine.js");
-copy("$PL/widget.css", "$OUT/engine.css");
+foreach (['widget.js' => 'engine.js', 'widget.css' => 'engine.css'] as $src => $dst) {
+  if (!copy("$PL/$src", "$OUT/$dst")) { fwrite(STDERR, "gallery: could not copy $src to $OUT/$dst\n"); exit(1); }
+}
 
 // ---- styles: key => [label, blurb]; labels/order follow plugin.json ----
 $plugin = json_decode((string)file_get_contents("$PL/plugin.json"), true);
